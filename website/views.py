@@ -2,8 +2,10 @@ from django.shortcuts import render,redirect
 from django.contrib.auth import authenticate,login,logout
 from django.contrib import messages
 from website.form import SignUpForm
+from .models import customer
 
 def home (request):
+    member = customer.objects.all()
     #check see if person logging in
     if request.method == 'POST':
         username = request.POST['username']
@@ -16,7 +18,7 @@ def home (request):
             return redirect('home')
         else:
             messages.error(request,"There was an error loggin in  Please try again")  
-    return render(request, 'home.html', {})
+    return render(request, 'home.html', {'member':member})
 
 
 
