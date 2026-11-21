@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h5 style="display: inline;">Full Name</h5> : {{customer_record}}
+<br>
+<h5 style="display: inline;">Email</h5> : {{customer_record.email}}
+<br>
+<h5 style="display: inline;">Phone</h5> : {{customer_record.phone}}
+<br>
+<h5 style="display: inline;">Address</h5> : {{customer_record.address}}
+<br>
+<h5 style="display: inline;">City</h5> : {{customer_record.city}}
+<br>
+<h5 style="display: inline;">ZipCode</h5> : {{customer_record.zipcode}}
+<br>
+<h5 style="display: inline;">Created_At</h5> : {{customer_record.created_at}}
+<br>
+<h5 style="display: inline;">ID</h5> : {{customer_record.id}}
+
+
+
+
+{% endblock %}
