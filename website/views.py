@@ -51,3 +51,13 @@ def customer_record(request, pk):
     else:
         messages.success(request, "You Must Be Logged in First")
         return redirect('home')
+
+def delete_record(request,pk):
+    if request.user.is_authenticated:
+        delete_it = customer.objects.get(id = pk)
+        delete_it.delete()
+        messages.success(request, "Record Has Been Deleted Successfully")
+        return redirect('home')
+    else:
+        messages.success(request, "You Must Be Logged In First")
+        return redirect('home')
